@@ -1,0 +1,30 @@
+from collections import deque
+graph={
+    'A': ['B', 'C'],
+    'B': ['A', 'D', 'E'],
+    'C': ['A', 'F'],
+    'D': ['B', 'E'],
+    'E': ['B', 'D', 'F'],
+    'F': ['C', 'E']
+}
+def dfs(node,visited):
+    if node not in visited:
+        print(node,end=" ")
+        visited.add(node)
+        for neighbour in graph[node]:
+            dfs(neighbour,visited)
+def bfs(start):
+    visited=set()
+    queue=deque([start])
+    visited.add(start)
+    while queue:
+        node=queue.popleft()
+        print(node,end=" ")
+        for neighbour in graph[node]:
+            if neighbour not in visited:
+                visited.add(neighbour)
+                queue.append(neighbour)
+print("DFS starting from A:")
+dfs('A',set())
+print("\nBFS starting from A:")
+bfs('A')

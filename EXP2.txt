@@ -1,0 +1,49 @@
+customer_accounts=[
+    (15493,"Hardik",200000),
+    (15494,"Sujal",123568),
+    (15495,"Onkar",500000),
+    (15496,"Kunal",1234567890)
+
+]
+def linear_search(accounts,search_id):
+    for acc in accounts:
+        if acc[0]==search_id:
+            return acc
+    return None
+
+def binary_search(accounts,search_id):
+    left=0
+    right=len(accounts)-1
+    while left<=right:
+        mid=left+right//2
+        mid_id=accounts[mid][0]
+        if mid_id==search_id:
+            return accounts[mid]
+
+        elif search_id<mid_id:
+            right=mid-1
+
+        else:
+            left=mid+1
+
+    return None
+
+
+print("Customer Accounts : ")
+print(customer_accounts)
+
+search_id= int(input("Enter the customer id to search:"))
+
+result_lin=linear_search(customer_accounts,search_id)
+if result_lin:
+    print("(Linear search) Name:",result_lin[1],"Amount",result_lin[2])
+
+else:
+    print("Customer not found")
+
+result_bin=binary_search(customer_accounts,search_id)
+if result_bin:
+    print("(Binary search) Name:",result_bin[1],"Amount",result_bin[2])
+
+else:
+    print("Customer not found")

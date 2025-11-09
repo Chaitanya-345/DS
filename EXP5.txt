@@ -1,0 +1,34 @@
+from collections import deque
+class Event_System:
+    def __init__(self):
+        self.events=deque()
+
+    def add_event(self,name):
+        self.events.append (name)
+        print("Added event: ",name)
+
+    def process_event(self):
+        if self.events:
+            e = self.events.popleft()
+            print("Processing event",e)
+        else:
+            print("No events to process")
+
+    def show_event(self):
+        if self.events:
+            print("Events:",list(self.events))
+        else:
+            print("No events to show")
+
+    def cancel_event(self,name):
+        if name in self.events:
+            self.events.remove(name)
+
+eventobj=Event_System()
+eventobj.add_event("Haldi")
+eventobj.add_event("Wedding")
+eventobj.add_event("Reception")
+eventobj.process_event()
+eventobj.show_event()
+eventobj.cancel_event("Wedding")
+eventobj.show_event()

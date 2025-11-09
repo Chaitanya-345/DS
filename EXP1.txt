@@ -1,0 +1,23 @@
+from collections import Counter
+library_records={
+    "Java Prigramming":10,
+    "C Programming":5,
+    "C++":0,
+    "Physics":5
+}
+print("Library records:")
+print(library_records)
+avg_borrow=sum(library_records.values())/len(library_records)
+print("Average Borrow=",avg_borrow)
+max_borrow=max(library_records.values())
+min_borrow=min(library_records.values())
+highest_borrowed=[book for book, count in library_records.items() if count==max_borrow]
+lowest_borrowed=[book for book, count in library_records.items() if count==min_borrow]
+print("Books with maximum borrow:",highest_borrowed)
+print("Books with minimum borrow:",lowest_borrowed)
+never_borrowed=sum(1 for count in library_records.values() if count==0)
+print("Books with 0 borrow:",never_borrowed)
+print("Books with 0 borrow:",never_borrow)
+freq=Counter(library_records.values())
+mode_values=freq.most_common(1)[0][0]
+print("Most Common borrow count :",mode_values)
